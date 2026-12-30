@@ -72,36 +72,22 @@ h1,h2,h3{margin:0}
 .subnav button.is-on{color:var(--ink)}
 .subnav button.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--ink)}
 
-/* ── month heading (2026.12) ─────────────── */
-.month-head{display:flex;align-items:center;gap:12px;padding:16px var(--pad) 0}
+/* ── month timeline row (2026.12 · 2026.11) ── */
 .month-num{font-size:15px;font-weight:700;letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.5)}
-.month-line{flex:1;height:1.5px;background:var(--ink);opacity:.9;margin-top:2px}
-
-/* ── empty outfit card (착장 정보) ───────── */
-.empty-card{display:flex;flex-direction:column;align-items:center;margin:14px var(--pad) 0;padding:30px 20px 26px;border-radius:3px;border:1px solid rgba(255,255,255,.75);background:#fffdfb;text-align:center;box-shadow:0 10px 30px rgba(80,55,50,.14)}
-.empty-ring{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #d9d2c4;background:#fff;color:#a59c8f}
-.empty-ring svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.empty-kicker{margin-top:14px;font-family:var(--latin);font-size:9.5px;font-weight:700;letter-spacing:.2em;color:#b0a797}
-.empty-title{margin-top:6px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:#2f2c28}
-.empty-desc{margin-top:6px;font-size:12px;line-height:1.65;letter-spacing:-.01em;color:#7b746a;word-break:keep-all}
-.empty-rule{width:24px;height:1px;margin:18px auto 16px;background:#d8d1c4}
-.empty-cta{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 20px;border-radius:999px;border:1px solid #dcd6cb;background:#fff;font-size:13px;font-weight:600;letter-spacing:-.015em;color:var(--ink);transition:background .15s,border-color .15s}
-.empty-cta .arrow{font-family:var(--latin);font-weight:500;font-size:13px;line-height:1;color:#8d867c;transform:translateY(-.5px)}
-.empty-cta:active{background:#f3efe6;border-color:#cfc8ba}
-
-/* ── month timeline row (2026.11) ────────── */
 .month-row{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding-left:var(--pad);margin-top:18px}
 .month-side{display:flex;align-items:center;gap:7px;padding:0 10px 0 0;min-width:0}
 .month-side .month-num{font-size:15px}
 .side-rule{flex:1;height:2px;background:var(--ink);opacity:.9;margin-top:2px;min-width:8px}
 
-.stay-list{display:flex;flex-direction:column;gap:34px;min-width:0;padding-right:var(--pad)}
+.post-list{display:flex;flex-direction:column;gap:34px;min-width:0;padding-right:var(--pad)}
+.post-wrap{min-width:0}
 
 /* ── post card ───────────────────────────── */
 .post{width:100%;min-width:0;background:#fff;padding:11px 11px 16px;border-radius:3px;box-shadow:0 10px 30px rgba(80,55,50,.14)}
 .post-photo{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:1px;background:#e7e1d6}
 .post-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .post-photo::after{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(to bottom,rgba(10,14,12,.34) 0%,rgba(10,14,12,0) 100%);pointer-events:none}
+.post-photo.no-cap::after{display:none}
 .photo-cap{position:absolute;left:14px;top:11px;z-index:1;font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;line-height:1;letter-spacing:.01em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.28)}
 
 .post-meta{display:flex;align-items:baseline;gap:8px;margin:0;padding:14px 4px 0}
@@ -121,6 +107,16 @@ h1,h2,h3{margin:0}
 .link-row:hover .link-title,.link-row:active .link-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
 .disclosure{margin-top:2px;font-size:10.5px;line-height:1.55;letter-spacing:-.01em;color:#5c5751;word-break:keep-all}
+.disclosure-shop{margin:11px 4px 0;font-size:11.5px;font-weight:500;color:#3a3631}
+
+/* ── 착장 아이템 행 (29CM 등) ─────────────── */
+.link-brand.brand-name{font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#5f5950}
+.price-box{display:block;margin-top:5px}
+.price-was{display:block;font-size:11px;line-height:1.35;font-weight:500;letter-spacing:-.01em;color:#9a9389;text-decoration:line-through;font-variant-numeric:tabular-nums}
+.price-line{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:1px}
+.price-off{font-size:13px;font-weight:700;letter-spacing:-.01em;color:#e2542b;font-variant-numeric:tabular-nums}
+.price-now{font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.badge-29{width:20px;height:20px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:0}
 
 /* ── home ────────────────────────────────── */
 .view-home{padding:24px var(--pad) 0}
@@ -195,7 +191,7 @@ h1,h2,h3{margin:0}
       <div class="sec-head">
         <span class="sec-title">최근 업데이트</span>
         <span class="sec-rule"></span>
-        <button type="button" class="sec-more" data-goto="stays">숙소 보기 →</button>
+        <button type="button" class="sec-more" data-goto="outfits">착장 보기 →</button>
       </div>
       <div id="home-post"></div>
 
@@ -207,21 +203,13 @@ h1,h2,h3{margin:0}
 
     <!-- ─────────── 착장 정보 (왼쪽) ─────────── -->
     <section class="view view-outfits" id="view-outfits" hidden aria-label="착장 정보">
-      <div class="month-head">
-        <span class="month-num">2026.12</span>
-        <span class="month-line" aria-hidden="true"></span>
+      <div class="month-row">
+        <div class="month-side">
+          <span class="month-num">2026.12</span>
+          <span class="side-rule" aria-hidden="true"></span>
+        </div>
+        <div class="post-list" id="outfit-list"></div>
       </div>
-
-      <article class="empty-card">
-        <span class="empty-ring" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 10.4V9.4a2 2 0 1 1 2-2"/><path d="M12 10.4 4.3 15.8a1 1 0 0 0 .6 1.8h14.2a1 1 0 0 0 .6-1.8L12 10.4Z"/></svg>
-        </span>
-        <p class="empty-kicker">COMING SOON</p>
-        <h2 class="empty-title">출근룩 · 통과템 업데이트 예정</h2>
-        <p class="empty-desc">큐레이터 승인 후 착용 아이템이<br>여기에 차곡차곡 올라와요</p>
-        <span class="empty-rule" aria-hidden="true"></span>
-        <button type="button" class="empty-cta" data-goto="stays">숙소 추천 보러 가기 <span class="arrow">→</span></button>
-      </article>
     </section>
 
     <!-- ─────────── 숙소 (오른쪽) ─────────── -->
@@ -231,7 +219,7 @@ h1,h2,h3{margin:0}
           <span class="month-num">2026.11</span>
           <span class="side-rule" aria-hidden="true"></span>
         </div>
-        <div class="stay-list" id="stay-list"></div>
+        <div class="post-list" id="stay-list"></div>
       </div>
     </section>
 
@@ -260,9 +248,36 @@ h1,h2,h3{margin:0}
   "use strict";
 
   /* ───────────── 데이터 (실제 게시물만) ───────────── */
-  var POSTS = [
+  var OUTFITS = [
+    {
+      id: "coat-criteria",
+      type: "shop",
+      yearMonth: "2026.12",
+      date: "12.23",
+      img: "assets/coat_criteria_cover.jpg",
+      imgAlt: "디자이너가 코트를 보는 기준 3가지",
+      note: "디자이너가 코트를 보는 기준 3가지",
+      links: [
+        {
+          brand: "플로움(flowoom)",
+          title: "Mocha Coat - Half(2color)",
+          thumb: "assets/flowoom_mocha.jpg",
+          was: "518,000원",
+          off: "9%",
+          now: "473,000원",
+          badge: "29",
+          cta: "29CM에서 보기",
+          href: "https://curator.29cm.co.kr/short-link/goods/cp1eo9eu",
+          disclosure: "이 링크는 29CM 큐레이터 활동의 일환으로, 구매 시 일정 수수료를 제공받습니다."
+        }
+      ]
+    }
+  ];
+
+  var STAYS = [
     {
       id: "anam",
+      type: "travel",
       yearMonth: "2026.11",
       date: "11.29",
       img: "assets/anam_pool.jpg",
@@ -300,22 +315,49 @@ h1,h2,h3{margin:0}
       '<p class="disclosure">' + esc(link.disclosure) + '</p>';
   }
 
-  function postCard(post){
+  function shopRow(link){
     return '' +
-      '<article class="post" data-post="' + esc(post.id) + '">' +
-        '<a class="post-photo" href="' + hrefAttr(post.links[0].href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(post.links[0].title) + ' — ' + esc(post.links[0].cta) + ' (새 탭)">' +
+      '<a class="link-row" href="' + hrefAttr(link.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(link.brand) + ' ' + esc(link.title) + ' — ' + esc(link.cta) + ' (새 탭)">' +
+        '<span class="thumb"><img src="' + esc(link.thumb) + '" alt="" aria-hidden="true"></span>' +
+        '<span class="link-body">' +
+          '<span class="link-brand brand-name">' + esc(link.brand) + '</span>' +
+          '<span class="link-title">' + esc(link.title) + '</span>' +
+          '<span class="price-box">' +
+            '<span class="price-was">' + esc(link.was) + '</span>' +
+            '<span class="price-line">' +
+              '<span class="price-off">' + esc(link.off) + '</span>' +
+              '<span class="price-now">' + esc(link.now) + '</span>' +
+              '<span class="badge badge-29" aria-hidden="true">' + esc(link.badge) + '</span>' +
+            '</span>' +
+          '</span>' +
+        '</span>' +
+      '</a>';
+  }
+
+  function postCard(post){
+    var shop = post.type === "shop";
+    var main = post.links[0];
+    var label = (shop ? main.brand + ' ' + main.title : main.title) + ' — ' + main.cta + ' (새 탭)';
+    var html = '' +
+      '<div class="post-wrap">' +
+      '<article class="post' + (shop ? ' post-shop' : '') + '" data-post="' + esc(post.id) + '">' +
+        '<a class="post-photo' + (post.overlay ? '' : ' no-cap') + '" href="' + hrefAttr(main.href) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(label) + '">' +
           '<img src="' + esc(post.img) + '" alt="' + esc(post.imgAlt) + '" width="1080" height="1440">' +
-          '<span class="photo-cap">' + esc(post.overlay) + '</span>' +
+          (post.overlay ? '<span class="photo-cap">' + esc(post.overlay) + '</span>' : '') +
         '</a>' +
         '<div class="post-meta"><span class="post-date">' + esc(post.date) + '</span></div>' +
         '<p class="post-note">' + esc(post.note) + '</p>' +
-        '<div class="post-links">' + post.links.map(function(l){ return linkRow(l, post.img); }).join("") + '</div>' +
-      '</article>';
+        '<div class="post-links">' + post.links.map(function(l){ return shop ? shopRow(l) : linkRow(l, post.img); }).join("") + '</div>' +
+      '</article>' +
+      (shop ? '<p class="disclosure disclosure-shop">' + esc(main.disclosure) + '</p>' : '') +
+      '</div>';
+    return html;
   }
 
-  /* ───────────── render : 숙소 · 홈 최근 업데이트 ───────────── */
-  document.getElementById("stay-list").innerHTML = POSTS.map(postCard).join("");
-  document.getElementById("home-post").innerHTML = postCard(POSTS[0]);
+  /* ───────────── render : 착장 · 숙소 · 홈 최근 업데이트 ───────────── */
+  document.getElementById("outfit-list").innerHTML = OUTFITS.map(postCard).join("");
+  document.getElementById("stay-list").innerHTML = STAYS.map(postCard).join("");
+  document.getElementById("home-post").innerHTML = postCard(OUTFITS[0]);
 
   /* ───────────── tabs ───────────── */
   var ALIAS = { archive: "outfits", items: "stays" };
