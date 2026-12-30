@@ -127,13 +127,22 @@ h1,h2,h3{margin:0}
 .hero-tag{margin-top:4px;font-size:12.5px;font-weight:500;letter-spacing:-.01em;color:#111111;text-shadow:0 1px 6px rgba(255,255,255,.65)}
 .hero-serif{margin-top:3px;font-family:var(--serif);font-style:italic;font-size:15px;color:#111111;letter-spacing:.01em;text-shadow:0 1px 6px rgba(255,255,255,.65)}
 .hero-bio{margin-top:18px;font-size:13.5px;font-weight:500;line-height:1.65;color:#111111;letter-spacing:-.01em;word-break:keep-all;text-shadow:0 1px 6px rgba(255,255,255,.65)}
-.hero-cta{display:grid;gap:9px;margin-top:18px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;border-radius:14px;font-size:14px;font-weight:700;letter-spacing:-.02em;text-decoration:none}
-.btn .arrow{font-family:var(--latin);font-weight:600;font-size:13px}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-line{border:1px solid #dcd6cb;background:#fff;color:var(--ink)}
-.btn-line .mono{font-family:var(--latin);font-weight:600;letter-spacing:0}
-.hero-hint{margin-top:10px;text-align:center;font-size:11.5px;font-weight:500;color:#111111;text-shadow:0 1px 6px rgba(255,255,255,.65)}
+/* ── 협업·시딩 문의 카드 (DM + 이메일) ────── */
+.contact{margin-top:18px;border-radius:18px;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px rgba(90,60,45,.14);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);overflow:hidden}
+.contact-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 10px}
+.contact-title{font-size:11.5px;font-weight:700;letter-spacing:.05em;color:#5f5950}
+.contact-en{font-family:var(--serif);font-style:italic;font-size:13px;line-height:1;color:#8d867c;letter-spacing:.01em}
+.contact-row{display:flex;align-items:center;gap:11px;min-height:58px;padding:10px 14px 10px 16px;border-top:1px solid rgba(20,20,20,.08);text-decoration:none;color:#111111}
+.contact-ico{flex:0 0 32px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f7e9e6;color:var(--accent)}
+.contact-ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.contact-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-decoration:none;color:inherit}
+.contact-k{font-size:11px;font-weight:600;letter-spacing:.01em;line-height:1.3;color:#7d766c}
+.contact-v{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#111111;white-space:nowrap}
+.contact-email .contact-v{font-family:var(--latin);font-weight:600;font-size:13.5px;letter-spacing:-.005em}
+.contact-row:hover .contact-v,.contact-body:hover .contact-v,.contact-body:active .contact-v{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.contact-go{flex:0 0 auto;font-family:var(--latin);font-size:14px;font-weight:600;line-height:1;color:var(--accent);padding-right:3px}
+.copy-btn{flex:0 0 auto;height:32px;padding:0 12px;border-radius:999px;background:#111111;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:-.005em;white-space:nowrap;transition:background .18s}
+.copy-btn.is-done{background:var(--accent)}
 
 .sec-head{display:flex;align-items:center;gap:10px;margin:30px 0 13px}
 .sec-title{font-size:13px;font-weight:700;letter-spacing:.01em}
@@ -183,11 +192,28 @@ h1,h2,h3{margin:0}
         </div>
       </div>
       <p class="hero-bio">디자이너의 안목으로 고른 옷, 다시 가고 싶은 곳들🫧</p>
-      <div class="hero-cta">
-        <a class="btn btn-dark" href="https://ig.me/m/by.blair_" target="_blank" rel="noopener noreferrer">협업 · 시딩 제안하기 <span class="arrow">↗</span></a>
-        <a class="btn btn-line" href="https://www.instagram.com/by.blair_/" target="_blank" rel="noopener noreferrer">인스타그램 <span class="mono">@by.blair_</span> <span class="arrow">↗</span></a>
-      </div>
-      <p class="hero-hint">협업 문의는 인스타그램 DM으로 가장 빠릅니다</p>
+      <section class="contact" aria-label="협업·시딩 문의">
+        <div class="contact-head">
+          <span class="contact-title">협업·시딩 문의</span>
+          <span class="contact-en" aria-hidden="true">Contact</span>
+        </div>
+        <a class="contact-row" href="https://www.instagram.com/by.blair_/" target="_blank" rel="noopener noreferrer" aria-label="인스타 DM @by.blair_ (새 탭)">
+          <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.9" r=".9" fill="currentColor" stroke="none"/></svg></span>
+          <span class="contact-body">
+            <span class="contact-k">인스타 DM</span>
+            <span class="contact-v">@by.blair_</span>
+          </span>
+          <span class="contact-go" aria-hidden="true">↗</span>
+        </a>
+        <div class="contact-row contact-email">
+          <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 5.6 8-5.6"/></svg></span>
+          <a class="contact-body" href="mailto:blair_myself@naver.com" aria-label="이메일 보내기 blair_myself@naver.com">
+            <span class="contact-k">이메일</span>
+            <span class="contact-v">blair_myself@naver.com</span>
+          </a>
+          <button type="button" class="copy-btn" data-copy="blair_myself@naver.com" aria-label="이메일 주소 복사">복사</button>
+        </div>
+      </section>
 
       <div class="sec-head">
         <span class="sec-title">최근 업데이트</span>
@@ -393,6 +419,46 @@ h1,h2,h3{margin:0}
     if (t) { setTab(t.getAttribute("data-tab")); return; }
     var g = e.target.closest ? e.target.closest("[data-goto]") : null;
     if (g) { setTab(g.getAttribute("data-goto")); return; }
+  });
+
+  /* ───────────── 이메일 복사 버튼 ───────────── */
+  function fallbackCopy(txt){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch(err){ return false; }
+  }
+  var copyTimer = null;
+  document.addEventListener("click", function(e){
+    var c = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!c) return;
+    var txt = c.getAttribute("data-copy");
+    function done(ok){
+      c.textContent = ok ? "복사됨" : "복사 실패";
+      c.classList.toggle("is-done", !!ok);
+      c.setAttribute("aria-live", "polite");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        c.textContent = "복사";
+        c.classList.remove("is-done");
+        c.removeAttribute("aria-live");
+      }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(fallbackCopy(txt)); });
+    } else {
+      done(fallbackCopy(txt));
+    }
   });
 
   window.addEventListener("hashchange", function(){
