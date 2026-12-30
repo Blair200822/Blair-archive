@@ -2,7 +2,7 @@
 
 7년차 여성복 디자이너 블레어(@by.blair_)의 착장 · 숙소 아카이브.
 
-- 배포 주소: https://blair-archive.vercel.app/
+- 배포 주소: https://byblair.vercel.app/
 - 빌드 없는 정적 페이지 — `index.html` 하나에 CSS·JS 인라인
 
 ## 구성
@@ -14,9 +14,16 @@
 - `index.html` — 전체 페이지
 - `assets/profile.jpg` — 프로필 사진 (720×720)
 - `assets/anam_pool.jpg` — 더 아남 깜란 리조트 수영장 (1080×1440)
+- `assets/bg_ribbon.jpg` — 페이지 배경 (블러쉬 실크 리본, 1080×1920)
+
+## 디자인 메모
+- 전체 배경: 고정 레이어(`.bg`)에 `bg_ribbon.jpg` cover + 은은한 아이보리 베일(rgba(255,250,248,.28~.30))
+- 상단 헤더 · 탭바: 반투명 화이트 + `backdrop-filter: blur(12~14px)`
+- 숙소 카드(및 홈 최근 업데이트 카드): 기울기 0° 흰색 폴라로이드 프레임 — 사진 → `11.29` · 메모 → 얇은 구분선 → 아고다 링크 행 → 공정위 고지
+- `착장 정보` 빈 카드: 같은 화이트 카드 결로 통일
 
 ## 운영 메모
 - 게시물 데이터는 `index.html` 안 `POSTS` 배열 하나만 고치면 숙소 탭과 홈 최근 업데이트가 함께 갱신됨
 - 아고다 링크와 공정위 고지 문구는 원문 그대로 유지
   - `아고다 파트너스 활동으로 링크를 통한 예약 시 수수료를 제공받습니다.`
-- `og:image` · `og:url` 은 배포 주소(`https://blair-archive.vercel.app/`) 기준 절대 URL
+- `og:url` · `og:image` · `canonical` 은 배포 주소(`https://byblair.vercel.app/`) 기준 절대 URL
