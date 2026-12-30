@@ -66,11 +66,11 @@ h1,h2,h3{margin:0}
 .topbar-title{font-size:17px;font-weight:700;letter-spacing:-.02em}
 .topbar-by{font-size:12.5px;font-weight:500;letter-spacing:.01em;color:#837c73}
 
-/* ── top tabs (착장 정보 | 숙소) ─────────── */
-.subnav{position:sticky;top:52px;z-index:29;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,252,250,.62);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid rgba(20,20,20,.07)}
-.subnav button{position:relative;padding:14px 0 13px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#8c857b}
-.subnav button.is-on{color:var(--ink)}
-.subnav button.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:var(--ink)}
+/* ── top tabs (홈 | 착장 정보 | 숙소) ─────── */
+.subnav{position:sticky;top:52px;z-index:29;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,253,252,0.88);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid rgba(20,20,20,.07)}
+.subnav button{position:relative;padding:14px 0 13px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:#555555}
+.subnav button.is-on{color:#111111;font-weight:700}
+.subnav button.is-on::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;background:#111111}
 
 /* ── month timeline row (2026.12 · 2026.11) ── */
 .month-num{font-size:15px;font-weight:700;letter-spacing:-.005em;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.5)}
@@ -143,10 +143,10 @@ h1,h2,h3{margin:0}
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:34px;padding:16px 0 6px;border-top:1px solid rgba(20,20,20,.14);font-family:var(--latin);font-size:10.5px;letter-spacing:.04em;color:#6f6960}
 
 /* ── floating glass pill nav ─────────────── */
-.pillnav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.74);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);box-shadow:0 12px 32px rgba(45,32,18,.16),0 0 0 1px rgba(0,0,0,.05)}
-.pillnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:76px;height:54px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:-.01em;color:#8c857c;transition:background .18s,color .18s}
+.pillnav{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,0.92);border:1px solid rgba(20,20,20,0.08);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);box-shadow:0 10px 30px rgba(40,25,20,0.16)}
+.pillnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:76px;height:54px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:-.01em;color:#444444;transition:background .18s,color .18s}
 .pillnav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.pillnav button.is-on{background:var(--ink);color:#fff}
+.pillnav button.is-on{background:#111111;color:#FFFFFF}
 
 /* ──────────────────────────────────────── */
 @media (prefers-reduced-motion:no-preference){
@@ -164,7 +164,8 @@ h1,h2,h3{margin:0}
     <span class="topbar-by">by.blair_</span>
   </header>
 
-  <nav class="subnav" id="subnav" aria-label="착장 정보 · 숙소" hidden>
+  <nav class="subnav" id="subnav" aria-label="홈 · 착장 정보 · 숙소">
+    <button type="button" data-tab="home" aria-controls="view-home">홈</button>
     <button type="button" data-tab="outfits" aria-controls="view-outfits">착장 정보</button>
     <button type="button" data-tab="stays" aria-controls="view-stays">숙소</button>
   </nav>
@@ -379,7 +380,6 @@ h1,h2,h3{margin:0}
       b.classList.toggle("is-on", on);
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
-    subnav.hidden = (name === "home");
     document.title = TITLES[name] + " · by.blair_";
     if (!opts || !opts.silent) {
       window.scrollTo(0, 0);
