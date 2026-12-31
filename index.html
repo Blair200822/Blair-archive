@@ -106,6 +106,7 @@ h1,h2,h3{margin:0}
 .badge{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;font-family:var(--latin);font-size:10px;font-weight:700;line-height:1;letter-spacing:0;background:var(--agoda-soft);color:var(--agoda)}
 .link-row:hover .link-title,.link-row:active .link-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 
+/* 제휴·수수료 고지 규칙: 모든 게시물 카드에서 흰색 폴라로이드(.post) 바깥 아래쪽에만 둔다 — 카드 안에 넣지 않는다. 착장·숙소 새 카드도 .disclosure.disclosure-shop 한 줄을 카드 바로 다음에 둔다. */
 .disclosure{margin-top:2px;font-size:10.5px;line-height:1.55;letter-spacing:-.01em;color:#5c5751;word-break:keep-all}
 .disclosure-shop{margin:11px 4px 0;font-size:11.5px;font-weight:500;color:#3a3631}
 
@@ -338,8 +339,7 @@ h1,h2,h3{margin:0}
           '<span class="link-title">' + esc(link.title) + '</span>' +
           '<span class="link-cta">' + esc(link.cta) + ' <span class="arrow">↗</span> <span class="badge" aria-hidden="true">' + esc(link.badge) + '</span></span>' +
         '</span>' +
-      '</a>' +
-      '<p class="disclosure">' + esc(link.disclosure) + '</p>';
+      '</a>';
   }
 
   function shopRow(link){
@@ -376,7 +376,8 @@ h1,h2,h3{margin:0}
         '<p class="post-note">' + esc(post.note) + '</p>' +
         '<div class="post-links">' + post.links.map(function(l){ return shop ? shopRow(l) : linkRow(l, post.img); }).join("") + '</div>' +
       '</article>' +
-      (shop ? '<p class="disclosure disclosure-shop">' + esc(main.disclosure) + '</p>' : '') +
+      /* 제휴 고지는 카드 바깥 아래쪽 한 곳에만 — 착장·숙소 동일한 .disclosure .disclosure-shop */
+      (main.disclosure ? '<p class="disclosure disclosure-shop">' + esc(main.disclosure) + '</p>' : '') +
       '</div>';
     return html;
   }
